@@ -4,6 +4,7 @@
 #include <unistd.h>
 
 #include "platform.h"
+#include "board.h"
 #include "encoding.h"
 
 //typedef unsigned int  size_t;
@@ -43,7 +44,7 @@ uint64_t get_timer_value()
 
 unsigned long get_timer_freq()
 {
-  return 32768;
+  return RTC_FREQ;
 }
 
 uint64_t get_instret_value()

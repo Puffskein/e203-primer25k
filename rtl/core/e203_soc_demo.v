@@ -1,4 +1,6 @@
 module e203_soc_demo (
+  output [7:0] led_seg,
+  output [3:0] led_cc,
     input          clk_in, //50MHz clock input 
 
     input          tck, // The JTAG TCK is input, need to be pull-up
@@ -33,6 +35,7 @@ module e203_soc_demo (
     wire lfextclk;  // This clock should comes from the crystal pad generated low speed clock (32.768KHz)
 
     wire reset_n;
+    wire pll_lock;
 
     clk_unit clk_unit (.clkout_rtc(lfextclk), .reset(erstn), .clkin(clk_in), .clkout_system(hfextclk), .lock(pll_lock));
     
@@ -40,17 +43,20 @@ module e203_soc_demo (
 
     reg [15:0] rstdly =0;
 
-    always @(negedge hfextclk)
+    wire clocks_ready = erstn & pll_lock;
+    always @(negedge hfextclk or negedge clocks_ready)
     begin
-        if(pll_lock)
-            rstdly <= {rstdly[14:0],1'b1};
-        else if(!erstn)
+        if(!clocks_ready)
             rstdly <= 0;
+        else
+            rstdly <= {rstdly[14:0],1'b1};
     end
 
     assign reset_n = rstdly[15];
 
 e203_soc_top e203_soc_ins (
+    .led_seg (led_seg),
+    .led_cc  (led_cc),
     // This clock should comes from the crystal pad generated high speed clock (16MHz)
     .hfextclk   (hfextclk),
     // The signal to enable the crystal pad generated clock

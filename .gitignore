@@ -6,3 +6,12 @@
 gowin_prj/impl/
 *.log
 tools/makehex64/build/  
+
+# Build outputs
+*.o
+*.d
+*.vvp
+sim/waveout
+sim/build_led4/
+firmware/hello_world/tests/build/
+build_logs/

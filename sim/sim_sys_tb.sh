@@ -1,5 +1,8 @@
-#!/bin/csh -f
-iverilog -g2005-sv -o waveout -I ../rtl/core ./sys_tb_top.sv ./gowin_sim_lib/gw2a/prim_sim.v\
+#!/usr/bin/env bash
+set -eu
+cd -- "$(dirname -- "$0")"
+iverilog -g2012 -s sys_tb_top -o waveout -I ../rtl/core ./sys_tb_top.sv ../sim_lib/gw2a/prim_sim.v \
+../rtl/core/led4_icb.sv \
 ../rtl/core/e203_defines.v    \
 ../rtl/core/e203_biu.v    \
 ../rtl/core/e203_clk_ctrl.v    \

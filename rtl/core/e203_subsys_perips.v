@@ -29,6 +29,8 @@
 
 
 module e203_subsys_perips(
+  output [7:0] led_seg,
+  output [3:0] led_cc,
   input                          ppi_icb_cmd_valid,
   output                         ppi_icb_cmd_ready,
   input  [`E203_ADDR_SIZE-1:0]   ppi_icb_cmd_addr, 
@@ -3451,6 +3453,24 @@ sirv_gnrl_icb32towishb8 # (
     .i_icb_rsp_valid(hclkgen_icb_rsp_valid),
     .i_icb_rsp_ready(hclkgen_icb_rsp_ready),
     .i_icb_rsp_rdata(hclkgen_icb_rsp_rdata)
+  );
+
+  // O13: display peripheral at 0x10040000. All logic uses perips.clk.
+  led4_icb u_led4_icb (
+    .clk (clk),
+    .rst_n (rst_n),
+    .i_icb_cmd_valid (expl_axi_icb_cmd_valid),
+    .i_icb_cmd_ready (expl_axi_icb_cmd_ready),
+    .i_icb_cmd_addr (expl_axi_icb_cmd_addr),
+    .i_icb_cmd_read (expl_axi_icb_cmd_read),
+    .i_icb_cmd_wdata (expl_axi_icb_cmd_wdata),
+    .i_icb_cmd_wmask (expl_axi_icb_cmd_wmask),
+    .i_icb_rsp_valid (expl_axi_icb_rsp_valid),
+    .i_icb_rsp_ready (expl_axi_icb_rsp_ready),
+    .i_icb_rsp_rdata (expl_axi_icb_rsp_rdata),
+    .i_icb_rsp_err (expl_axi_icb_rsp_err),
+    .led_seg (led_seg),
+    .led_cc  (led_cc)
   );
 
 endmodule

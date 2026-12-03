@@ -29,6 +29,8 @@
 `include "e203_defines.v"
 
 module e203_subsys_top(
+  output [7:0] led_seg,
+  output [3:0] led_cc,
   // This clock should comes from the crystal pad generated high speed clock (16MHz)
   input  hfextclk,
   output hfxoscen,// The signal to enable the crystal pad generated clock
@@ -515,6 +517,8 @@ module e203_subsys_top(
 
 
   e203_subsys_main  u_e203_subsys_main(
+    .led_seg (led_seg),
+    .led_cc  (led_cc),
     .pc_rtvec        (pc_rtvec),
 
     .inspect_mode    (inspect_mode    ), 

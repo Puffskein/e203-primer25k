@@ -17,6 +17,8 @@
                                                                          
                                                                          
 module e203_soc_top(
+  output [7:0] led_seg,
+  output [3:0] led_cc,
 
     // This clock should comes from the crystal pad generated high speed clock (16MHz)
   input  hfextclk,
@@ -331,6 +333,8 @@ module e203_soc_top(
  wire sysmem_icb_cmd_ready;
 
  e203_subsys_top u_e203_subsys_top(
+    .led_seg (led_seg),
+    .led_cc  (led_cc),
     .core_mhartid      (1'b0),
   
 

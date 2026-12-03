@@ -29,7 +29,8 @@
 
 
 
-#define RTC_FREQ            32768
+/* Both board clock units supply 35156.25 Hz. Integer API rounds to Hz. */
+#define RTC_FREQ            35156
 #define SYSTEM_CLK_FREQ   18000000
 
 void write_hex(int fd, unsigned long int hex);

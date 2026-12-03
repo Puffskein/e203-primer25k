@@ -30,6 +30,8 @@
 
 
 module e203_subsys_main(
+  output [7:0] led_seg,
+  output [3:0] led_cc,
   output core_csr_clk,
 
   output hfxoscen,// The signal to enable the crystal pad generated clock
@@ -1256,6 +1258,8 @@ e203_subsys_clint u_e203_subsys_clint(
 
 
   e203_subsys_perips u_e203_subsys_perips (
+    .led_seg (led_seg),
+    .led_cc  (led_cc),
     .pllbypass   (pllbypass   ),
     .pll_RESET   (pll_RESET   ),
     .pll_ASLEEP  (pll_ASLEEP  ),
